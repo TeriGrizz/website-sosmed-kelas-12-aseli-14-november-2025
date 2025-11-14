@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=<navbar>, initial-scale=1.0">
+        <script src = "js1.js"></script>
+        <link rel="stylesheet" href="css1.css">
+        <title>Document</title>
+    </head>
+    <body>
+        <div id="mySidebar" class="sidebar">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+            <a href="profile.html">Profile</a>
+            <a href="setting.html">Setting</a>
+            <a href="login.html">Logout</a>
+            
+        </div>
+
+        <div id="main" class="main">
+            <button class="openbtn" onclick="openNav()">&#9776; Menu</button>
+            <img src="download.png" alt="avatar" class="avatar" style="margin: auto 20px auto auto; height: 60px; ;">
+       </div>
+
+       <div id="message" class="message">
+            <button class="buttonmessage" >
+                <a   class="messageteks" onclick="openMessage()">Message</a>
+            </button>
+       </div>
+       
+       <div id="Sidebar" class="Sidebar">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+       </div>
+
+       <div class="container">
+        <div class="new-post">
+            <textarea id="postText" placeholder="Apa yang sedang Anda pikirkan?"></textarea>
+            <button onclick="addPost()">Post</button>
+        </div>
+        <div id="feed">
+            <!-- Postingan dummy -->
+            <div class="post">
+                <div class="post-content">
+                    <img src="https://via.placeholder.com/50" alt="User Avatar">
+                    <div>
+                        <strong>IkanNemo</strong>
+                        <p>Ini adalah postingan pertama saya di sosial media!</p>
+                        <div class="actions">
+                            <button onclick="likePost(this)">Like</button> <span>0 Likes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="post">
+                <div class="post-content">
+                    <img src="https://via.placeholder.com/50" alt="User Avatar">
+                    <div>
+                        <strong>ILovePapua</strong>
+                        <p>Saya pikir bulan depan saya akan ke RajaAmpat</p>
+                        <div class="actions">
+                            <button onclick="likePost(this)">Like</button> <span>0 Likes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="post">
+                <div class="post-content">
+                    <img src="https://via.placeholder.com/50" alt="User Avatar">
+                    <div>
+                        <strong>Bramen</strong>
+                        <p>Mengapa kucingku membersihkan dengan lidahnya sendiri?</p>
+                        <div class="actions">
+                            <button onclick="likePost(this)">Like</button> <span>0 Likes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer style="background-color: #333;color: #fff;padding: 20px;text-align: center; ">
+            <div class="footer-content" >
+                <p>Email: info@example.com</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Hak Cipta &copy; 2023 Contoh Situs Web. Hak Cipta Dilindungi.</p>
+            </div>
+        </footer>
+
+        <script>
+        function addPost() {
+            const text = document.getElementById('postText').value;
+            if (text.trim() === '') return;
+            
+            const feed = document.getElementById('feed');
+            const newPost = document.createElement('div');
+            newPost.className = 'post';
+            newPost.innerHTML = `
+                <div class="post-content">
+                    <img src="https://via.placeholder.com/50" alt="User Avatar">
+                    <div>
+                        <strong>Anda</strong>
+                        <p>${text}</p>
+                        <div class="actions">
+                            <button onclick="likePost(this)">Like</button> <span>0 Likes</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            feed.insertBefore(newPost, feed.firstChild);
+            document.getElementById('postText').value = '';
+        }
+
+        function likePost(button) {
+            const span = button.nextElementSibling;
+            let likes = parseInt(span.textContent);
+            likes++;
+            span.textContent = likes + ' Likes';
+            button.disabled = true; // Sederhana: disable setelah like
+        }
+    </script>
+    </body>
+</html>
